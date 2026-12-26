@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=">
+<meta name="robots" content="noindex, nofollow">
+<title>EnrolPulse GTM Mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#06333D; --petrol-2:#0A4653; --highlight:#187480; --highlight-soft:#DCEBE7;
+  --cream:#F3EADF; --cream-2:#FBF6EC; --paper:#FFFDF8; --ink:#141B3D; --ink-soft:#46506B;
+  --line:#E2D5BE; --line-teal:#C9DDD8; --success:#1E7A4C; --success-bg:#E3F2E7;
+  --overdue:#B42318; --overdue-bg:#FDECEA; --radius:28px;
+  --shadow:0 24px 60px rgba(6,51,61,.16), 0 4px 14px rgba(6,51,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--highlight);outline-offset:3px;border-radius:8px}
+.serif{font-family:"Newsreader",Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(243,234,223,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:48px}
+.brand img{width:44px;height:44px;border-radius:12px;display:block}
+.brand-name{font-weight:800;font-size:1.12rem;letter-spacing:-.01em;line-height:1.1}
+.brand-sub{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--highlight)}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:8px}
+.topnav a{color:var(--petrol);text-decoration:none;font-weight:600;font-size:.92rem;padding:12px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:var(--highlight-soft)}
+.mock-pill{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--petrol);border:1.5px solid var(--highlight);border-radius:999px;padding:8px 13px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(1100px 520px at 85% -10%,#1E7E8C 0%,transparent 55%),radial-gradient(700px 420px at -10% 110%,#0E5566 0%,transparent 55%),linear-gradient(140deg,#0A4653 0%,var(--petrol) 55%,#04242C 100%);color:var(--cream);overflow:hidden;position:relative}
+.hero-in{padding:72px 0 64px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#BFE0DA;border:1px solid rgba(191,224,218,.45);border-radius:999px;padding:8px 14px}
+.hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.75}}
+.hero h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(2.7rem,6.2vw,4.6rem);line-height:1.04;letter-spacing:-.015em;margin:26px 0 0;max-width:12ch}
+.hero h1 em{font-style:italic;color:#A9D8D0}
+.hero-core{margin:24px 0 0;font-size:1.12rem;font-weight:700;letter-spacing:.01em}
+.hero-sub{margin:10px 0 0;color:#D8E6E0;max-width:52ch;font-size:1.02rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;border:2px solid transparent;font-weight:700;text-decoration:none;min-height:52px;padding:13px 26px;font-size:.98rem;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-cream{background:var(--cream);color:var(--petrol)}
+.btn-cream:hover{background:#fff}
+.btn-ghost{background:transparent;color:var(--cream);border-color:rgba(243,234,223,.55)}
+.btn-ghost:hover{border-color:var(--cream)}
+.btn-petrol{background:linear-gradient(150deg,var(--highlight),var(--petrol) 75%);color:var(--cream);width:100%}
+.btn-petrol:hover{filter:brightness(1.12)}
+.hero-card{background:rgba(251,246,236,.07);border:1px solid rgba(243,234,223,.28);border-radius:var(--radius);padding:28px}
+.hero-card img{width:64px;height:64px;border-radius:17px;display:block}
+.hero-card h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.55rem;line-height:1.2;margin:18px 0 0}
+.hero-card p{color:#D8E6E0;margin:10px 0 0;font-size:.95rem}
+.hero-card ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(243,234,223,.25);display:grid;gap:12px}
+.hero-card li{display:flex;gap:11px;align-items:flex-start;font-size:.94rem}
+.hero-card li svg{flex:none;margin-top:2px}
+.truth-strip{background:var(--cream-2);border-bottom:1px solid var(--line)}
+.truth-strip p{margin:0;padding:14px 0;font-size:.88rem;color:var(--ink-soft);text-align:center}
+.truth-strip strong{color:var(--petrol)}
+
+/* ---------- sections ---------- */
+section.block{padding:76px 0 8px}
+.sec-head{max-width:720px}
+.sec-kicker{font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--highlight)}
+.sec-head h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;margin:12px 0 0;letter-spacing:-.01em}
+.sec-head p{color:var(--ink-soft);margin:14px 0 0;font-size:1.02rem;max-width:60ch}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);margin-top:38px;overflow:hidden}
+
+/* audit */
+.audit-grid{display:grid;grid-template-columns:1.12fr .88fr}
+.audit-controls{padding:36px 38px 38px}
+.field{padding:20px 0;border-bottom:1px solid var(--line)}
+.field:first-child{padding-top:2px}
+.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.field label,.field-legend{font-weight:700;font-size:1rem}
+.field .hint{color:var(--ink-soft);font-size:.88rem;margin-top:2px}
+.bucket-tag{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--highlight);background:var(--highlight-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.slider-row{display:flex;align-items:center;gap:18px;margin-top:16px}
+input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--highlight) var(--fill,30%),#E7DCC6 var(--fill,30%));min-height:36px;background-clip:content-box;padding:14px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--petrol);border:4px solid var(--cream);box-shadow:0 3px 10px rgba(6,51,61,.35);cursor:grab}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--petrol);border:4px solid var(--cream);box-shadow:0 3px 10px rgba(6,51,61,.35);cursor:grab}
+.num-box{display:flex;align-items:center;gap:6px;background:var(--cream-2);border:1.5px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px}
+.num-box span{color:var(--ink-soft);font-weight:600;font-size:.9rem}
+.num-box input{width:76px;border:0;background:transparent;font-weight:800;font-size:1.08rem;color:var(--petrol);text-align:right;min-height:48px;padding:0}
+.num-box input:focus{outline:none}
+.num-box:focus-within{border-color:var(--highlight);outline:3px solid rgba(24,116,128,.25);outline-offset:1px}
+.seg{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.seg button{flex:1;min-width:96px;min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--cream-2);font-weight:800;font-size:1.05rem;color:var(--ink-soft);padding:10px}
+.seg button small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.seg button[aria-pressed=true]{background:linear-gradient(150deg,var(--highlight),var(--petrol) 80%);border-color:var(--petrol);color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream-2);padding:11px 18px;font-weight:600;color:var(--ink-soft)}
+.chip[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.email-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.email-row input[type=email]{flex:1;min-width:220px;min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--cream-2);padding:12px 18px;font-size:1rem;color:var(--ink)}
+.email-row input[type=email]:focus{border-color:var(--highlight);outline:3px solid rgba(24,116,128,.25)}
+.email-row .btn-petrol{width:auto;flex:none}
+.stop-note{font-size:.86rem;color:var(--ink-soft);margin:12px 0 0}
+.form-msg{margin-top:16px;border-radius:16px;padding:16px 18px;font-size:.95rem;display:none}
+.form-msg.show{display:block}
+.form-msg.error{background:var(--overdue-bg);color:var(--overdue);font-weight:600}
+.form-msg.ok{background:var(--success-bg);color:#14532D}
+.form-msg.ok strong{display:block;font-size:1.02rem;margin-bottom:4px}
+.reset-link{background:none;border:0;color:var(--highlight);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:10px 4px}
+
+.audit-result{background:radial-gradient(560px 380px at 90% -10%,#1E7E8C 0%,transparent 55%),linear-gradient(160deg,#0A4653,var(--petrol) 60%,#04242C);color:var(--cream);padding:36px 38px;display:flex;flex-direction:column}
+.result-label{font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#A9D8D0}
+.result-total{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;margin:14px 0 0;line-height:1.25}
+.result-total strong{font-size:2.1rem;font-weight:600}
+.result-money{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,5vw,3.6rem);line-height:1.05;margin:22px 0 0;letter-spacing:-.01em}
+.result-money.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+.result-line{color:#D8E6E0;margin:12px 0 0;font-size:.98rem}
+.result-start{margin-top:26px;background:rgba(251,246,236,.09);border:1px solid rgba(243,234,223,.3);border-radius:18px;padding:18px 20px}
+.result-start .result-label{color:#BFE0DA}
+.result-start p{margin:8px 0 0;font-family:"Newsreader",Georgia,serif;font-size:1.28rem;line-height:1.3}
+.result-buckets{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0}
+.result-buckets li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 2px;border-bottom:1px solid rgba(243,234,223,.18);color:#D8E6E0;font-size:.95rem}
+.result-buckets li:last-child{border-bottom:0}
+.result-buckets strong{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;color:var(--cream)}
+.result-fine{margin-top:auto;padding-top:28px;font-size:.84rem;color:#B9CFC9;border-top:1px solid rgba(243,234,223,.22)}
+.result-fine p{margin:14px 0 0}
+
+/* next-5 */
+.next5-grid{display:grid;grid-template-columns:.95fr 1.05fr}
+.next5-list{padding:30px 30px 34px;border-right:1px solid var(--line);background:var(--cream-2)}
+.next5-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.next5-meta p{margin:0;font-weight:700}
+.sample-tag{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--highlight);background:var(--highlight-soft);border-radius:999px;padding:5px 11px}
+.progress-line{color:var(--ink-soft);font-size:.9rem;margin:8px 0 0}
+.student-list{display:grid;gap:12px;margin-top:22px}
+.student{display:flex;gap:15px;align-items:flex-start;text-align:left;width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:17px 18px;min-height:76px;transition:border-color .15s ease,box-shadow .15s ease}
+.student:hover{border-color:var(--highlight)}
+.student[aria-pressed=true]{border-color:var(--petrol);box-shadow:0 10px 26px rgba(6,51,61,.14);background:#fff}
+.rank{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,var(--highlight),var(--petrol));color:var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center}
+.student-main{flex:1;min-width:0}
+.student-name{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.student-ctx{color:var(--ink-soft);font-size:.88rem;margin-top:1px}
+.student-reason{font-size:.92rem;margin-top:6px}
+.status-badge{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:var(--highlight-soft);color:var(--petrol)}
+.status-badge.done{background:var(--success-bg);color:var(--success)}
+.status-badge.overdue{background:var(--overdue-bg);color:var(--overdue)}
+.cover-btn{margin-top:20px;width:100%;min-height:52px;border-radius:16px;border:1.5px dashed var(--highlight);background:transparent;color:var(--petrol);font-weight:700;padding:12px 16px}
+.cover-btn[aria-pressed=true]{background:var(--highlight-soft);border-style:solid}
+.cover-note{display:none;margin-top:14px;background:var(--highlight-soft);border-radius:16px;padding:16px 18px;font-size:.93rem;color:var(--petrol)}
+.cover-note.show{display:block}
+.cover-note strong{display:block;margin-bottom:3px}
+
+.next5-detail{padding:30px 34px 36px}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.detail-head h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.9rem;margin:0;line-height:1.15}
+.detail-ctx{color:var(--ink-soft);margin:5px 0 0;font-size:.94rem}
+.why-box{margin-top:20px;background:var(--cream-2);border:1px solid var(--line);border-radius:18px;padding:17px 19px}
+.why-box .result-label{color:var(--highlight)}
+.why-box p{margin:7px 0 0;font-size:.98rem}
+.cadence{margin-top:22px}
+.cadence-title{font-weight:800;font-size:.9rem}
+.cadence-steps{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.step{border:1.5px solid var(--line);background:var(--cream-2);color:var(--ink-soft);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.86rem;min-height:40px;display:inline-flex;align-items:center}
+.step.done{background:var(--highlight-soft);border-color:var(--line-teal);color:var(--petrol)}
+.step.today{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.cadence-note{color:var(--ink-soft);font-size:.9rem;margin:11px 0 0}
+.draft-box{margin-top:24px;border:1.5px solid var(--line-teal);border-radius:20px;overflow:hidden}
+.draft-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--highlight-soft);padding:13px 18px;flex-wrap:wrap}
+.draft-head strong{color:var(--petrol)}
+.draft-head span{font-size:.82rem;color:var(--ink-soft)}
+.draft-box textarea{width:100%;border:0;resize:vertical;min-height:118px;padding:18px;font-size:1rem;line-height:1.55;color:var(--ink);background:#fff}
+.draft-box textarea[readonly]{background:var(--cream-2)}
+.draft-box textarea:focus{outline:3px solid rgba(24,116,128,.3);outline-offset:-3px}
+.draft-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.draft-actions button{flex:1;min-width:150px;min-height:52px;border-radius:999px;font-weight:700;padding:12px 20px}
+.btn-approve{background:linear-gradient(150deg,var(--highlight),var(--petrol) 80%);color:var(--cream);border:2px solid var(--petrol)}
+.btn-approve[aria-pressed=true]{background:var(--success);border-color:var(--success)}
+.btn-edit{background:var(--cream-2);color:var(--petrol);border:1.5px solid var(--line)}
+.outcome{margin-top:26px}
+.outcome-title{font-weight:800}
+.outcome p{color:var(--ink-soft);font-size:.9rem;margin:4px 0 0}
+.outcome-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.outcome-btns button{min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream-2);padding:11px 18px;font-weight:600;color:var(--ink-soft)}
+.outcome-btns button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.promise-msg{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--cream-2);border:1px solid var(--line);font-size:.96rem}
+.promise-msg strong{color:var(--petrol)}
+.promise-msg.done{background:var(--success-bg);border-color:#BFE3CC}
+
+/* closing */
+.closing{margin:84px 0 0;background:radial-gradient(900px 460px at 85% -20%,#1E7E8C 0%,transparent 55%),linear-gradient(145deg,#0A4653,var(--petrol) 60%,#04242C);color:var(--cream)}
+.closing-in{padding:68px 0 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.closing img{width:58px;height:58px;border-radius:16px;display:block}
+.closing h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.12;margin:22px 0 0}
+.closing h2 em{font-style:italic;color:#A9D8D0}
+.closing p{color:#D8E6E0;margin:16px 0 0;max-width:54ch}
+.closing-card{background:rgba(251,246,236,.07);border:1px solid rgba(243,234,223,.28);border-radius:var(--radius);padding:28px}
+.closing-card h3{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.45rem;margin:0;line-height:1.25}
+.closing-card p{font-size:.95rem}
+.closing-card .btn{margin-top:22px;width:100%}
+footer{background:#04242C;color:#9FBDB6}
+footer .wrap{padding-top:26px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.86rem}
+footer p{margin:0;max-width:62ch}
+
+@media (max-width:920px){
+  .hero-in{grid-template-columns:1fr;padding:52px 0 48px;gap:36px}
+  .audit-grid,.next5-grid,.closing-in{grid-template-columns:1fr}
+  .next5-list{border-right:0;border-bottom:1px solid var(--line)}
+  .topnav a{display:none}
+  section.block{padding-top:56px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .brand-sub{display:none}
+  .mock-pill{font-size:.66rem;padding:7px 10px}
+  .audit-controls,.audit-result,.next5-list,.next5-detail{padding:26px 20px 30px}
+  .slider-row{gap:12px}
+  .num-box input{width:62px}
+  .email-row .btn-petrol{width:100%}
+  .draft-actions button{min-width:130px;padding:12px 10px}
+  .hero h1{font-size:2.75rem}
+  .panel{border-radius:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-eyebrow .dot,.result-money.pop{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="EnrolPulse, back to top">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=" alt="">
+      <span>
+        <span class="brand-name">EnrolPulse</span><br>
+        <span class="brand-sub">GTM mocks</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Mock sections">
+      <a href="#audit">Quiet Student Audit</a>
+      <a href="#next5">Counsellor Next-5</a>
+      <span class="mock-pill">Silent prep mock</span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> For study-abroad agencies</span>
+        <h1>47 students went cold. <em>None of them had to.</em></h1>
+        <p class="hero-core">Recover the student. Collect the commission.</p>
+        <p class="hero-sub">Two working mocks to click through. One helps an owner count the students who went quiet. The other shows a counsellor a morning that is already decided. Sample numbers are labelled sample, and nothing on this page is sent anywhere.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-cream" href="#audit">Count your quiet students</a>
+          <a class="btn btn-ghost" href="#next5">See the counsellor morning</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=" alt="EnrolPulse Tab E logo">
+        <h2>Not another CRM. A recovery system.</h2>
+        <p>Built for owner-led agencies running on sheets and personal WhatsApp, where missed follow-up and leaked commission quietly cost real money.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#A9D8D0" stroke-width="1.6"/><path d="M5.5 9.4 7.8 11.6 12.5 6.6" stroke="#A9D8D0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every quiet student counted once, in one bucket only.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#A9D8D0" stroke-width="1.6"/><path d="M5.5 9.4 7.8 11.6 12.5 6.6" stroke="#A9D8D0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Five students a day, ranked, with the reason beside each name.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#A9D8D0" stroke-width="1.6"/><path d="M5.5 9.4 7.8 11.6 12.5 6.6" stroke="#A9D8D0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nothing sends without the counsellor. Assist drafts, humans approve.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="truth-strip">
+    <div class="wrap">
+      <p><strong>Mock only.</strong> Silent preparation until the product crosses its readiness gate. No customers, results or reviews are claimed here, because none exist yet. Concierge pilot only, no free trial.</p>
+    </div>
+  </div>
+
+  <!-- ============ 1. QUIET STUDENT AUDIT ============ -->
+  <section class="block" id="audit" aria-labelledby="audit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Mock 1 · For owners</span>
+        <h2 id="audit-title">How many students went quiet on you this year?</h2>
+        <p>Count them honestly. Each student once, in one bucket only. Move the sliders or type your numbers, and watch what the silence could be worth. The starting numbers are a labelled sample, so replace them with your own.</p>
+      </div>
+
+      <div class="panel audit-grid">
+        <div class="audit-controls">
+          <div class="field">
+            <div class="field-head">
+              <div>
+                <label for="b1-range">Quiet for 31 to 60 days</label>
+                <div class="hint">Still saveable, with a proper cadence.</div>
+              </div>
+              <span class="bucket-tag">Still saveable</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="b1-range" min="0" max="300" step="1" value="48" aria-label="Students quiet for 31 to 60 days, slider">
+              <div class="num-box"><input type="number" id="b1-num" min="0" max="5000" value="48" inputmode="numeric" aria-label="Students quiet for 31 to 60 days, number"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <div>
+                <label for="b2-range">Quiet for 61 to 90 days</label>
+                <div class="hint">Slipping away. This bucket decides the year.</div>
+              </div>
+              <span class="bucket-tag">Slipping away</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="b2-range" min="0" max="300" step="1" value="42" aria-label="Students quiet for 61 to 90 days, slider">
+              <div class="num-box"><input type="number" id="b2-num" min="0" max="5000" value="42" inputmode="numeric" aria-label="Students quiet for 61 to 90 days, number"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <div>
+                <label for="b3-range">Quiet for 91 days or more</label>
+                <div class="hint">Almost gone. Needs an honest, personal conversation.</div>
+              </div>
+              <span class="bucket-tag">Almost gone</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="b3-range" min="0" max="300" step="1" value="30" aria-label="Students quiet for 91 days or more, slider">
+              <div class="num-box"><input type="number" id="b3-num" min="0" max="5000" value="30" inputmode="numeric" aria-label="Students quiet for 91 days or more, number"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <div>
+                <label for="comm-range">Your average commission per enrolment</label>
+                <div class="hint">Your number, from your universities. Not ours.</div>
+              </div>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="comm-range" min="10000" max="200000" step="5000" value="60000" aria-label="Average commission in rupees, slider">
+              <div class="num-box"><span aria-hidden="true">₹</span><input type="number" id="comm-num" min="0" max="1000000" step="1000" value="60000" inputmode="numeric" aria-label="Average commission in rupees, number"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-legend" id="recovery-legend">If followed up properly, how many could still enrol?</span>
+            <div class="hint">Your assumption. We do not set it for you, and we have not measured it yet.</div>
+            <div class="seg" role="group" aria-labelledby="recovery-legend">
+              <button type="button" data-recovery="2" aria-pressed="false">2%<small>Cautious</small></button>
+              <button type="button" data-recovery="5" aria-pressed="true">5%<small>Sample default</small></button>
+              <button type="button" data-recovery="10" aria-pressed="false">10%<small>Optimistic</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-legend" id="pain-legend">Which one hurts most?</span>
+            <div class="hint">One tap. It tells Pradeep where your reply should start.</div>
+            <div class="chips" role="group" aria-labelledby="pain-legend">
+              <button type="button" class="chip" data-pain="31 to 60 days, still saveable" aria-pressed="false">31 to 60, still saveable</button>
+              <button type="button" class="chip" data-pain="61 to 90 days, slipping away" aria-pressed="true">61 to 90, slipping away</button>
+              <button type="button" class="chip" data-pain="91+ days, almost gone" aria-pressed="false">91+, almost gone</button>
+              <button type="button" class="chip" data-pain="Commission, not students" aria-pressed="false">Commission, not students</button>
+            </div>
+          </div>
+
+          <div class="field" style="border-bottom:0;padding-bottom:0">
+            <label for="email">Want Pradeep to look at your number personally?</label>
+            <div class="hint">Work email only. No form wall. Agency and city can come up naturally in his reply.</div>
+            <form class="email-row" id="audit-form" novalidate>
+              <input type="email" id="email" name="email" placeholder="you@youragency.com" autocomplete="email" aria-describedby="stop-note">
+              <button type="submit" class="btn btn-petrol">Send my number to Pradeep</button>
+            </form>
+            <p class="stop-note" id="stop-note">Once live, Pradeep replies himself within one working day. No automated sequence pretending to be him, and no spam. Reply STOP any time and he stops.</p>
+            <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+            <button type="button" class="reset-link" id="reset-sample">Reset to the labelled sample numbers</button>
+          </div>
+        </div>
+
+        <aside class="audit-result" aria-label="Your estimate">
+          <span class="result-label">Estimate from your numbers</span>
+          <p class="result-total"><strong id="res-total">120</strong> quiet students, counted once each.</p>
+          <p class="result-money" id="res-money" aria-live="polite">₹3,60,000</p>
+          <p class="result-line" id="res-line">If 5% enrol, that is about 6 students at ₹60,000 average commission, sitting in silence.</p>
+          <div class="result-start">
+            <span class="result-label">Where to start</span>
+            <p id="res-start">Start with 31 to 60 days, while they are still saveable.</p>
+          </div>
+          <ul class="result-buckets" aria-label="Your three buckets">
+            <li><span>31 to 60 days, still saveable</span><strong id="res-b1">48</strong></li>
+            <li><span>61 to 90 days, slipping away</span><strong id="res-b2">42</strong></li>
+            <li><span>91+ days, almost gone</span><strong id="res-b3">30</strong></li>
+          </ul>
+          <div class="result-fine">
+            <p>Estimate only. Not a result, not a guarantee. Your real number depends on how many students reply, apply and enrol. The starting sample is 120 quiet students, a 5% assumption and ₹60,000 average commission, shown only to make the maths visible.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. COUNSELLOR NEXT-5 ============ -->
+  <section class="block" id="next5" aria-labelledby="next5-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Mock 2 · For counsellors</span>
+        <h2 id="next5-title">Your morning, already decided.</h2>
+        <p>Five students who need you today, ranked, with the reason beside each name. No sheet to sort, and no parent left waiting because a counsellor was absent. Tap a student, read the Assist draft, approve or edit it, then close the loop with an outcome. This is relief, never a checklist.</p>
+      </div>
+
+      <div class="panel next5-grid">
+        <div class="next5-list">
+          <div class="next5-meta">
+            <p>Today&rsquo;s Next-5</p>
+            <span class="sample-tag">Sample students</span>
+          </div>
+          <p class="progress-line" id="progress-line" aria-live="polite">0 of 5 closed today. Illustrative copy, not a product screenshot.</p>
+          <div class="student-list" id="student-list" role="group" aria-label="Five sample students, ranked"></div>
+          <button type="button" class="cover-btn" id="cover-btn" aria-pressed="false">Preview absence cover</button>
+          <div class="cover-note" id="cover-note" role="status">
+            <strong>Cover sees the same five, with context.</strong>
+            If you are on leave, your cover counsellor opens this exact list: why each student is ranked here, what was promised, and the draft you would have sent. Nothing waits for you to return, and nothing is lost in a personal phone.
+          </div>
+        </div>
+
+        <div class="next5-detail" aria-live="off">
+          <div class="detail-head">
+            <div>
+              <h3 id="d-name">Aarav Mehta</h3>
+              <p class="detail-ctx" id="d-ctx"></p>
+            </div>
+            <span class="status-badge" id="d-badge"></span>
+          </div>
+
+          <div class="why-box">
+            <span class="result-label">Why this student, why today</span>
+            <p id="d-why"></p>
+          </div>
+
+          <div class="cadence">
+            <span class="cadence-title">Follow-up cadence</span>
+            <div class="cadence-steps" id="d-cadence"></div>
+            <p class="cadence-note" id="d-cadence-note"></p>
+          </div>
+
+          <div class="draft-box">
+            <div class="draft-head">
+              <strong>Assist draft</strong>
+              <span id="draft-state">Prepared for you. Nothing sends without you.</span>
+            </div>
+            <label class="sr-only" for="d-draft" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Assist draft message, editable after tapping Edit</label>
+            <textarea id="d-draft" readonly rows="5">Namaste Sir, this is Priya from the counselling team. You asked about the deposit deadline for Aarav's Canada intake. I have confirmed it with the university and will share the exact date and amount here today itself, so you can plan calmly. Please tell me a good time for a short call with Aarav and you together.</textarea>
+          </div>
+          <div class="draft-actions">
+            <button type="button" class="btn-approve" id="approve-btn" aria-pressed="false">Approve draft</button>
+            <button type="button" class="btn-edit" id="edit-btn" aria-pressed="false">Edit draft</button>
+          </div>
+
+          <div class="outcome">
+            <span class="outcome-title">Close the loop</span>
+            <p>Every outcome sets the next promise, so the student never drifts back into silence.</p>
+            <div class="outcome-btns" id="outcome-btns" role="group" aria-label="Outcome for selected student">
+              <button type="button" data-outcome="spoke" aria-pressed="false">Spoke</button>
+              <button type="button" data-outcome="no-answer" aria-pressed="false">No answer</button>
+              <button type="button" data-outcome="docs" aria-pressed="false">Documents promised</button>
+              <button type="button" data-outcome="visit" aria-pressed="false">Visit booked</button>
+            </div>
+            <div class="promise-msg" id="promise-msg" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="wrap closing-in">
+      <div>
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=" alt="EnrolPulse Tab E logo">
+        <h2>You counsel. <em>EnrolPulse remembers.</em></h2>
+        <p>Recover the student. Collect the commission. When the product crosses its readiness gate, the first step is a concierge pilot: we import your dormant sheet with you, run the recovery cadence, and audit commission in parallel. You judge us on your own numbers.</p>
+      </div>
+      <div class="closing-card">
+        <h3>Start with your own number, not our claim.</h3>
+        <p>We have no pilot results to quote yet, and we will not invent any. The audit above uses only your inputs and your assumption. That honesty is the brand.</p>
+        <a class="btn btn-cream" href="#audit">Do the Quiet Student Audit</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>EnrolPulse GTM mocks. Silent preparation only: nothing on this page is published, sent or connected. Sample students and sample numbers are labelled where they appear.</p>
+    <p>Recover the student. Collect the commission.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var inr = new Intl.NumberFormat("en-IN", {maximumFractionDigits:0});
+  function clamp(v, lo, hi){ v = isNaN(v) ? lo : v; return Math.min(hi, Math.max(lo, v)); }
+
+  /* ---------- Audit calculator ---------- */
+  var SAMPLE = {b1:48, b2:42, b3:30, comm:60000, recovery:5};
+  var state = {b1:SAMPLE.b1, b2:SAMPLE.b2, b3:SAMPLE.b3, comm:SAMPLE.comm, recovery:SAMPLE.recovery,
+               pain:"61 to 90 days, slipping away"};
+
+  var pairs = [
+    {key:"b1", range:"b1-range", num:"b1-num", max:300},
+    {key:"b2", range:"b2-range", num:"b2-num", max:300},
+    {key:"b3", range:"b3-range", num:"b3-num", max:300},
+    {key:"comm", range:"comm-range", num:"comm-num", max:200000}
+  ];
+
+  function paintRange(el){
+    var pct = (el.value - el.min) / (el.max - el.min) * 100;
+    el.style.setProperty("--fill", pct + "%");
+  }
+
+  function startLine(){
+    var b = [state.b1, state.b2, state.b3];
+    var total = b[0] + b[1] + b[2];
+    if (total === 0) return "Add your quiet students above, and the starting point appears here.";
+    if (b[1] >= b[0] && b[1] >= b[2] && b[1] > 0)
+      return "Start with 61 to 90 days, before it becomes 91+.";
+    if (b[2] > b[0] && b[2] > b[1])
+      return "Most of your silence is 91+ days. Start honest and personal, then protect the 31 to 60 bucket so it never gets there.";
+    return "Start with 31 to 60 days, while they are still saveable.";
+  }
+
+  var moneyEl = document.getElementById("res-money");
+  function renderAudit(pop){
+    var total = state.b1 + state.b2 + state.b3;
+    var students = Math.round(total * state.recovery / 100);
+    var money = students * state.comm;
+    document.getElementById("res-total").textContent = inr.format(total);
+    moneyEl.textContent = "₹" + inr.format(money);
+    document.getElementById("res-line").textContent =
+      "If " + state.recovery + "% enrol, that is about " + inr.format(students) +
+      (students === 1 ? " student" : " students") + " at ₹" + inr.format(state.comm) +
+      " average commission, sitting in silence.";
+    document.getElementById("res-start").textContent = startLine();
+    document.getElementById("res-b1").textContent = inr.format(state.b1);
+    document.getElementById("res-b2").textContent = inr.format(state.b2);
+    document.getElementById("res-b3").textContent = inr.format(state.b3);
+    if (pop && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      moneyEl.classList.remove("pop"); void moneyEl.offsetWidth; moneyEl.classList.add("pop");
+    }
+  }
+
+  pairs.forEach(function(p){
+    var range = document.getElementById(p.range);
+    var num = document.getElementById(p.num);
+    paintRange(range);
+    range.addEventListener("input", function(){
+      state[p.key] = Number(range.value);
+      num.value = range.value;
+      paintRange(range);
+      renderAudit(true);
+    });
+    num.addEventListener("input", function(){
+      var v = clamp(Number(num.value), 0, p.key === "comm" ? 1000000 : 5000);
+      state[p.key] = v;
+      range.value = clamp(v, Number(range.min), Number(range.max));
+      paintRange(range);
+      renderAudit(true);
+    });
+    num.addEventListener("blur", function(){ num.value = state[p.key]; });
+  });
+
+  var recoveryBtns = document.querySelectorAll("[data-recovery]");
+  recoveryBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.recovery = Number(btn.getAttribute("data-recovery"));
+      recoveryBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      renderAudit(true);
+    });
+  });
+
+  var painChips = document.querySelectorAll("[data-pain]");
+  painChips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      state.pain = chip.getAttribute("data-pain");
+      painChips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+    });
+  });
+
+  var form = document.getElementById("audit-form");
+  var formMsg = document.getElementById("form-msg");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("email").value.trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!valid){
+      formMsg.className = "form-msg show error";
+      formMsg.textContent = "That email does not look complete. Check it and tap Send again. Nothing has been sent.";
+      document.getElementById("email").focus();
+      return;
+    }
+    var total = state.b1 + state.b2 + state.b3;
+    var students = Math.round(total * state.recovery / 100);
+    formMsg.className = "form-msg show ok";
+    formMsg.innerHTML = "";
+    var strong = document.createElement("strong");
+    strong.textContent = "Mock only. Nothing was sent.";
+    var body = document.createElement("span");
+    body.textContent = "Once live, Pradeep would reply personally to " + email + " about your " +
+      inr.format(total) + " quiet students (about " + inr.format(students) + " at your " +
+      state.recovery + "% assumption, roughly ₹" + inr.format(students * state.comm) +
+      "), starting with what hurts most: " + state.pain.toLowerCase() +
+      ". Reply STOP any time and he stops.";
+    formMsg.appendChild(strong);
+    formMsg.appendChild(body);
+  });
+
+  document.getElementById("reset-sample").addEventListener("click", function(){
+    state.b1 = SAMPLE.b1; state.b2 = SAMPLE.b2; state.b3 = SAMPLE.b3;
+    state.comm = SAMPLE.comm; state.recovery = SAMPLE.recovery;
+    pairs.forEach(function(p){
+      var range = document.getElementById(p.range);
+      var num = document.getElementById(p.num);
+      range.value = state[p.key]; num.value = state[p.key]; paintRange(range);
+    });
+    recoveryBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-recovery")) === SAMPLE.recovery ? "true" : "false");
+    });
+    formMsg.className = "form-msg"; formMsg.textContent = "";
+    renderAudit(true);
+  });
+
+  renderAudit(false);
+
+  /* ---------- Next-5 ---------- */
+  var STUDENTS = [
+    {name:"Aarav Mehta", ctx:"MS Computer Science, Canada · Parent waiting since yesterday",
+     reason:"Promised date due today. His father asked for the deposit deadline and has waited since yesterday evening.",
+     badge:"Promised today", badgeClass:"overdue", cadenceDay:3,
+     cadenceNote:"Cadence Day 3, plus the date you promised: today. The promise wins over the cadence, every time.",
+     draft:"Namaste Sir, this is Priya from the counselling team. You asked about the deposit deadline for Aarav's Canada intake. I have confirmed it with the university and will share the exact date and amount here today itself, so you can plan calmly. Please tell me a good time for a short call with Aarav and you together.",
+     promises:{spoke:"Next promise set: call summary and deposit date shared by tomorrow, 11 am.",
+       "no-answer":"Next promise set: retry tomorrow morning, and a short message to the parent so nobody waits in silence.",
+       docs:"Next promise set: document list sent today, check-in on the promised date.",
+       visit:"Next promise set: visit confirmed, reminder the evening before."}},
+    {name:"Sana Khan", ctx:"BSc Nursing, UK · Offer deadline near",
+     reason:"Offer acceptance deadline is in 4 days and her English test result is still not on file.",
+     badge:"Deadline near", badgeClass:"overdue", cadenceDay:7,
+     cadenceNote:"Cadence Day 7. The offer deadline pulled her up the list, ahead of older but safer follow-ups.",
+     draft:"Hi Sana, your UK offer needs acceptance within 4 days, and we still need your English test result to complete the file. Could you share the score report today? If anything is holding it up, tell me plainly and we will solve it together before the deadline.",
+     promises:{spoke:"Next promise set: score report expected today, acceptance steps shared right after.",
+       "no-answer":"Next promise set: retry this evening, deadline noted so it cannot slip quietly.",
+       docs:"Next promise set: score report promised, chase set for tomorrow if it does not arrive.",
+       visit:"Next promise set: office visit booked to finish acceptance in person."}},
+    {name:"Rohan Verma", ctx:"MBA, Australia · Quiet for 68 days",
+     reason:"Quiet for 68 days, in the slipping-away bucket. Last spoke about fees, then silence from both sides.",
+     badge:"61 to 90 bucket", badgeClass:"", cadenceDay:14,
+     cadenceNote:"Cadence Day 14 of the recovery run. If he stays silent after this, he moves to an honest closing message, not endless chasing.",
+     draft:"Hi Rohan, it has been a while since we spoke about your Australia MBA and the fee plan. No pressure from my side. Has your plan changed, or should we look at the next intake together? One honest reply helps me help you properly.",
+     promises:{spoke:"Next promise set: fee plan resent today, decision call booked this week.",
+       "no-answer":"Next promise set: one closing message in 3 days, then he rests. No spam.",
+       docs:"Next promise set: documents expected this week, review booked on arrival.",
+       visit:"Next promise set: visit booked with parents invited, fee questions listed in advance."}},
+    {name:"Meera Nair", ctx:"MS Data Science, Germany · Document stuck",
+     reason:"Transcript stuck for 9 days. Her application cannot move, and she thinks we forgot her.",
+     badge:"Document stuck", badgeClass:"", cadenceDay:1,
+     cadenceNote:"Cadence Day 1 after the document promise. Small nudge today prevents a month of silence later.",
+     draft:"Hi Meera, a quick update so you are not left guessing. Your transcript is the one document holding your Germany application. If the university office is delaying it, send me whatever acknowledgement you have and I will write to them with you.",
+     promises:{spoke:"Next promise set: acknowledgement expected today, application moves the same day.",
+       "no-answer":"Next promise set: retry tomorrow, with the exact document name in the message.",
+       docs:"Next promise set: transcript promised, upload check set for the promised date.",
+       visit:"Next promise set: visit booked to scan and upload everything together."}},
+    {name:"Kabir Singh", ctx:"BBA, Singapore · New enquiry, first follow-up",
+     reason:"Enquired 2 days ago and nobody has replied yet. Speed now decides whether he ever becomes a student.",
+     badge:"First reply due", badgeClass:"", cadenceDay:0,
+     cadenceNote:"Cadence Day 0. First replies inside the hour are the cheapest enrolments an agency ever earns.",
+     draft:"Hi Kabir, thank you for asking about BBA options in Singapore. I can share two universities that fit your budget and marks, with honest fee numbers. Would a 15 minute call this evening suit you, or is tomorrow morning better?",
+     promises:{spoke:"Next promise set: shortlist shared today, call booked for tomorrow.",
+       "no-answer":"Next promise set: retry tomorrow morning, then Day 3 and Day 7 cadence if needed.",
+       docs:"Next promise set: marksheets requested, eligibility check on arrival.",
+       visit:"Next promise set: campus counselling visit booked, parents welcome."}}
+  ];
+  var OUTCOME_LABEL = {spoke:"Spoke", "no-answer":"No answer", docs:"Documents promised", visit:"Visit booked"};
+  var progress = STUDENTS.map(function(){ return {approved:false, edited:false, outcome:null, draft:null}; });
+  var selected = 0;
+
+  var listEl = document.getElementById("student-list");
+  var draftEl = document.getElementById("d-draft");
+  var approveBtn = document.getElementById("approve-btn");
+  var editBtn = document.getElementById("edit-btn");
+  var promiseMsg = document.getElementById("promise-msg");
+  var outcomeBtns = document.querySelectorAll("#outcome-btns button");
+
+  STUDENTS.forEach(function(s, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "student";
+    btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    btn.setAttribute("aria-label", "Rank " + (i + 1) + ": " + s.name + ". " + s.reason);
+    btn.innerHTML =
+      '<span class="rank" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<span class="student-main">' +
+        '<span class="student-name"></span>' +
+        '<span class="student-ctx" style="display:block"></span>' +
+        '<span class="student-reason" style="display:block"></span>' +
+      '</span>';
+    btn.querySelector(".student-name").textContent = s.name;
+    var badge = document.createElement("span");
+    badge.className = "status-badge " + s.badgeClass;
+    badge.textContent = s.badge;
+    badge.setAttribute("data-badge", "");
+    btn.querySelector(".student-name").appendChild(badge);
+    btn.querySelector(".student-ctx").textContent = s.ctx;
+    btn.querySelector(".student-reason").textContent = s.reason;
+    btn.addEventListener("click", function(){ selectStudent(i); });
+    listEl.appendChild(btn);
+  });
+  var studentBtns = listEl.querySelectorAll(".student");
+
+  function cadenceHTML(day){
+    var days = [0, 1, 3, 7, 14];
+    return days.map(function(d){
+      var cls = d === day ? "step today" : (d < day ? "step done" : "step");
+      var label = d === day ? "Day " + d + " · today" : "Day " + d;
+      return '<span class="' + cls + '">' + label + "</span>";
+    }).join("") + '<span class="step">+ promised date</span>';
+  }
+
+  function refreshProgress(){
+    var closed = progress.filter(function(p){ return p.outcome; }).length;
+    document.getElementById("progress-line").textContent =
+      closed + " of 5 closed today." +
+      (closed === 5 ? " Morning done. Every student has a next promise." : " Illustrative copy, not a product screenshot.");
+  }
+
+  var draftReady = false;
+  function selectStudent(i){
+    /* keep any edit the counsellor made on the previous student */
+    if (draftReady) progress[selected].draft = draftEl.value;
+    draftReady = true;
+    selected = i;
+    var s = STUDENTS[i], p = progress[i];
+    studentBtns.forEach(function(b, j){ b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    document.getElementById("d-name").textContent = s.name;
+    document.getElementById("d-ctx").textContent = s.ctx + " · Sample student";
+    var badge = document.getElementById("d-badge");
+    badge.textContent = p.outcome ? OUTCOME_LABEL[p.outcome] : s.badge;
+    badge.className = "status-badge " + (p.outcome ? "done" : s.badgeClass);
+    document.getElementById("d-why").textContent = s.reason;
+    document.getElementById("d-cadence").innerHTML = cadenceHTML(s.cadenceDay);
+    document.getElementById("d-cadence-note").textContent = s.cadenceNote;
+    draftEl.value = p.draft !== null ? p.draft : s.draft;
+    draftEl.readOnly = !p.edited;
+    editBtn.textContent = p.edited ? "Done editing" : "Edit draft";
+    editBtn.setAttribute("aria-pressed", p.edited ? "true" : "false");
+    approveBtn.textContent = p.approved ? "Approved by you" : "Approve draft";
+    approveBtn.setAttribute("aria-pressed", p.approved ? "true" : "false");
+    document.getElementById("draft-state").textContent = p.approved
+      ? "Approved. In the real product, this is the moment it can send."
+      : "Prepared for you. Nothing sends without you.";
+    outcomeBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-outcome") === p.outcome ? "true" : "false");
+    });
+    if (p.outcome){
+      promiseMsg.className = "promise-msg done";
+      promiseMsg.innerHTML = "<strong>" + OUTCOME_LABEL[p.outcome] + ".</strong> " + s.promises[p.outcome];
+    } else {
+      promiseMsg.className = "promise-msg";
+      promiseMsg.innerHTML = "<strong>No outcome yet.</strong> Pick one above and the next promise is set for " + s.name.split(" ")[0] + ", so today cannot quietly become 61 to 90 days.";
+    }
+  }
+
+  approveBtn.addEventListener("click", function(){
+    var p = progress[selected];
+    p.approved = !p.approved;
+    p.draft = draftEl.value;
+    selectStudent(selected);
+  });
+
+  editBtn.addEventListener("click", function(){
+    var p = progress[selected];
+    p.edited = !p.edited;
+    p.draft = draftEl.value;
+    if (p.edited) p.approved = false;
+    selectStudent(selected);
+    if (p.edited){ draftEl.focus(); draftEl.setSelectionRange(draftEl.value.length, draftEl.value.length); }
+  });
+
+  outcomeBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-outcome");
+      var p = progress[selected];
+      p.outcome = p.outcome === key ? null : key;
+      p.draft = draftEl.value;
+      var badge = studentBtns[selected].querySelector("[data-badge]");
+      if (p.outcome){
+        badge.textContent = OUTCOME_LABEL[p.outcome];
+        badge.className = "status-badge done";
+      } else {
+        badge.textContent = STUDENTS[selected].badge;
+        badge.className = "status-badge " + STUDENTS[selected].badgeClass;
+      }
+      selectStudent(selected);
+      refreshProgress();
+    });
+  });
+
+  var coverBtn = document.getElementById("cover-btn");
+  var coverNote = document.getElementById("cover-note");
+  coverBtn.addEventListener("click", function(){
+    var on = coverBtn.getAttribute("aria-pressed") !== "true";
+    coverBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    coverBtn.textContent = on ? "Hide absence cover" : "Preview absence cover";
+    coverNote.classList.toggle("show", on);
+  });
+
+  selectStudent(0);
+  refreshProgress();
+})();
+</script>
+</body>
+</html>
