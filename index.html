@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSI1MCUiIGN5PSIyOCUiIHI9IjkwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJhOTNhMyIvPjxzdG9wIG9mZnNldD0iMjglIiBzdG9wLWNvbG9yPSIjMTg3NDgwIi8+PHN0b3Agb2Zmc2V0PSI1OCUiIHN0b3AtY29sb3I9IiMwYjQ2NTIiLz48c3RvcCBvZmZzZXQ9Ijc4JSIgc3RvcC1jb2xvcj0iIzA2MzMzZCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA0MjQyYyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSJ1cmwoI2cpIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjEgMjEpIHNjYWxlKDAuNTgpIj48cGF0aCBkPSJNMjYgMjIgSDcwIEw3NiAzMCBWMzYgSDQyIFY0NCBINjYgVjU4IEg0MiBWNjYgSDc2IFY4MCBIMjYgWiIgZmlsbD0iI0YzRUFERiIvPjxjaXJjbGUgY3g9IjgyIiBjeT0iNTEiIHI9IjkiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+">
 <meta name="robots" content="noindex, nofollow">
 <title>EnrolPulse GTM Mocks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,13 +31,22 @@ button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(243,234,223,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:14px;min-height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:48px}
-.brand img{width:44px;height:44px;border-radius:12px;display:block}
+.brand .ep-orb{width:44px;height:44px;flex:none}
 .brand-name{font-weight:800;font-size:1.12rem;letter-spacing:-.01em;line-height:1.1}
 .brand-sub{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--highlight)}
 .topnav{margin-left:auto;display:flex;align-items:center;gap:8px}
 .topnav a{color:var(--petrol);text-decoration:none;font-weight:600;font-size:.92rem;padding:12px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .topnav a:hover{background:var(--highlight-soft)}
 .mock-pill{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--petrol);border:1.5px solid var(--highlight);border-radius:999px;padding:8px 13px;white-space:nowrap}
+
+
+/* EnrolPulse logo: breathing E in a circle, same as enrolpulse.com */
+@keyframes ep-orb-breathe{0%,100%{transform:scale(1);box-shadow:inset 0 -28px 48px rgba(0,0,0,.45),inset 0 18px 36px rgba(255,255,255,.14),0 30px 64px rgba(4,36,44,.5),0 0 64px rgba(24,116,128,.32)}50%{transform:scale(1.045);box-shadow:inset 0 -24px 44px rgba(0,0,0,.4),inset 0 22px 42px rgba(255,255,255,.2),0 38px 78px rgba(4,36,44,.52),0 0 96px rgba(24,116,128,.48)}}
+@keyframes ep-dot-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.9}}
+.ep-orb{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(90% 90% at 50% 28%,#2a93a3 0,#187480 28%,#0b4652 58%,#06333d 78%,#04242c 100%);animation:ep-orb-breathe 3.2s cubic-bezier(.45,0,.55,1) infinite;will-change:transform,box-shadow}
+.ep-orb svg{width:58%;height:58%;display:block}
+.ep-orb .ep-dot{transform-box:fill-box;transform-origin:center;animation:ep-dot-pulse 3.2s cubic-bezier(.45,0,.55,1) infinite;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.ep-orb,.ep-orb .ep-dot{animation:none}}
 
 /* ---------- hero ---------- */
 .hero{background:radial-gradient(1100px 520px at 85% -10%,#1E7E8C 0%,transparent 55%),radial-gradient(700px 420px at -10% 110%,#0E5566 0%,transparent 55%),linear-gradient(140deg,#0A4653 0%,var(--petrol) 55%,#04242C 100%);color:var(--cream);overflow:hidden;position:relative}
@@ -59,7 +68,7 @@ button{cursor:pointer}
 .btn-petrol{background:linear-gradient(150deg,var(--highlight),var(--petrol) 75%);color:var(--cream);width:100%}
 .btn-petrol:hover{filter:brightness(1.12)}
 .hero-card{background:rgba(251,246,236,.07);border:1px solid rgba(243,234,223,.28);border-radius:var(--radius);padding:28px}
-.hero-card img{width:64px;height:64px;border-radius:17px;display:block}
+.hero-card .ep-orb{width:64px;height:64px}
 .hero-card h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.55rem;line-height:1.2;margin:18px 0 0}
 .hero-card p{color:#D8E6E0;margin:10px 0 0;font-size:.95rem}
 .hero-card ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(243,234,223,.25);display:grid;gap:12px}
@@ -196,7 +205,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 /* closing */
 .closing{margin:84px 0 0;background:radial-gradient(900px 460px at 85% -20%,#1E7E8C 0%,transparent 55%),linear-gradient(145deg,#0A4653,var(--petrol) 60%,#04242C);color:var(--cream)}
 .closing-in{padding:68px 0 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
-.closing img{width:58px;height:58px;border-radius:16px;display:block}
+.closing .ep-orb{width:58px;height:58px}
 .closing h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.12;margin:22px 0 0}
 .closing h2 em{font-style:italic;color:#A9D8D0}
 .closing p{color:#D8E6E0;margin:16px 0 0;max-width:54ch}
@@ -239,7 +248,7 @@ footer p{margin:0;max-width:62ch}
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="EnrolPulse, back to top">
-      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=" alt="">
+      <span class="ep-orb" role="img" aria-label="EnrolPulse"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 22 H70 L76 30 V36 H42 V44 H66 V58 H42 V66 H76 V80 H26 Z" fill="#F3EADF"/><circle class="ep-dot" cx="82" cy="51" r="9" fill="#fff"/></svg></span>
       <span>
         <span class="brand-name">EnrolPulse</span><br>
         <span class="brand-sub">GTM mocks</span>
@@ -267,7 +276,7 @@ footer p{margin:0;max-width:62ch}
         </div>
       </div>
       <div class="hero-card">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=" alt="EnrolPulse Tab E logo">
+        <span class="ep-orb" role="img" aria-label="EnrolPulse"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 22 H70 L76 30 V36 H42 V44 H66 V58 H42 V66 H76 V80 H26 Z" fill="#F3EADF"/><circle class="ep-dot" cx="82" cy="51" r="9" fill="#fff"/></svg></span>
         <h2>Not another CRM. A recovery system.</h2>
         <p>Built for owner-led agencies running on sheets and personal WhatsApp, where missed follow-up and leaked commission quietly cost real money.</p>
         <ul>
@@ -483,7 +492,7 @@ footer p{margin:0;max-width:62ch}
   <div class="closing">
     <div class="wrap closing-in">
       <div>
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjMDYzMzNEIi8+CiAgPHBhdGggZD0iTTI2IDIyIEg3MCBMNzYgMzAgVjM2IEg0MiBWNDQgSDY2IFY1OCBINDIgVjY2IEg3NiBWODAgSDI2IFoiIGZpbGw9IiNGM0VBREYiLz4KICA8Y2lyY2xlIGN4PSI4MiIgY3k9IjUxIiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=" alt="EnrolPulse Tab E logo">
+        <span class="ep-orb" role="img" aria-label="EnrolPulse"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 22 H70 L76 30 V36 H42 V44 H66 V58 H42 V66 H76 V80 H26 Z" fill="#F3EADF"/><circle class="ep-dot" cx="82" cy="51" r="9" fill="#fff"/></svg></span>
         <h2>You counsel. <em>EnrolPulse remembers.</em></h2>
         <p>Recover the student. Collect the commission. When the product crosses its readiness gate, the first step is a concierge pilot: we import your dormant sheet with you, run the recovery cadence, and audit commission in parallel. You judge us on your own numbers.</p>
       </div>
